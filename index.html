@@ -185,37 +185,102 @@ function sfx(name){
   else if(name==='win'){ var seq=[523,659,784,1046,1318]; for(var i=0;i<seq.length;i++){(function(f,d){setTimeout(function(){beep(f,0,.22,'square',.08);},d);})(seq[i], i*130);} }
 }
 
-var MELODY = [
-  ['E5',1],['E5',1],['E5',2],
-  ['E5',1],['E5',1],['E5',2],
-  ['E5',1],['G5',1],['C5',1.5],['D5',0.5],['E5',4],
-  ['F5',1],['F5',1],['F5',1.5],['F5',0.5],
-  ['F5',1],['E5',1],['E5',1],['E5',1],
-  ['E5',1],['D5',1],['D5',1],['E5',1],
-  ['D5',2],['G5',2],
-  ['E5',1],['E5',1],['E5',2],
-  ['E5',1],['E5',1],['E5',2],
-  ['E5',1],['G5',1],['C5',1.5],['D5',0.5],['E5',4],
-  ['F5',1],['F5',1],['F5',1.5],['F5',0.5],
-  ['F5',1],['E5',1],['E5',1],['E5',1],
-  ['G5',1],['G5',1],['F5',1],['D5',1],
-  ['C5',4],['R',2]
+/* Playlist natalizia: niente Jingle Bells, solo canti tradizionali. */
+var MUSIC = [
+  {
+    name:'God Rest You Merry Gentlemen', beat:0.24, wave:'square',
+    notes:[
+      ['E4',1],['E4',1],['B4',1],['B4',1],['A4',1],['G4',1],['F#4',1],['E4',1],
+      ['D4',1],['E4',1],['F#4',1],['G4',1],['A4',1],['B4',2],
+      ['E4',1],['E4',1],['B4',1],['B4',1],['A4',1],['G4',1],['F#4',1],['E4',1],
+      ['D4',1],['E4',1],['F#4',1],['G4',1],['A4',1],['B4',2],
+      ['B4',1],['C5',1],['A4',1],['B4',1],['C5',1],['D5',1],['E5',1],['B4',1],
+      ['A4',1],['G4',1],['E4',1],['F#4',1],['G4',1],['A4',2],
+      ['G4',1],['A4',1],['B4',1],['C5',1],['B4',1],['B4',1],['A4',1],['G4',1],['F#4',1],['E4',2],
+      ['G4',1],['F#4',1],['E4',1],['A4',2],
+      ['G4',1],['A4',1],['B4',1],['C5',1],['D5',1],['E5',1],['B4',1],['A4',1],['G4',1],['F#4',1],['E4',3],
+      ['R',2]
+    ]
+  },
+  {
+    name:'Deck the Halls', beat:0.28, wave:'square',
+    notes:[
+      ['G4',1],['F4',0.5],['E4',0.5],['D4',1],['C4',1],['D4',1],['E4',1],['C4',2],
+      ['D4',0.5],['E4',0.5],['F4',0.5],['D4',0.5],['E4',0.5],['D4',0.5],['C4',0.5],['B3',0.5],['C4',2],
+      ['G4',1],['F4',0.5],['E4',0.5],['D4',1],['C4',1],['D4',1],['E4',1],['C4',2],
+      ['D4',0.5],['E4',0.5],['F4',0.5],['D4',0.5],['E4',0.5],['D4',0.5],['C4',0.5],['B3',0.5],['C4',2],
+      ['D4',1],['E4',1],['F4',1],['D4',1],['E4',1],['F4',1],['G4',1],['D4',2],
+      ['E4',0.5],['F#4',0.5],['G4',0.5],['A4',0.5],['B4',0.5],['C5',0.5],['B4',0.5],['A4',0.5],['G4',2],
+      ['G4',1],['F4',0.5],['E4',0.5],['D4',1],['C4',1],['D4',1],['E4',1],['C4',2],
+      ['A4',0.5],['A4',0.5],['A4',0.5],['A4',0.5],['G4',0.5],['F4',0.5],['E4',0.5],['D4',0.5],['C4',2],
+      ['R',2]
+    ]
+  },
+  {
+    name:'O Christmas Tree', beat:0.26, wave:'square',
+    notes:[
+      ['G3',1],['C4',0.75],['C4',0.25],['C4',1.5],['D4',0.5],
+      ['E4',0.75],['E4',0.25],['E4',1.5],['E4',0.5],
+      ['D4',0.5],['E4',0.5],['F4',1],['B3',1],['D4',1],['C4',2],
+      ['G4',0.5],['G4',0.5],['E4',1],['A4',1.5],['G4',0.5],
+      ['G4',0.5],['F4',0.5],['F4',1.5],['F4',0.5],
+      ['F4',0.5],['D4',0.5],['G4',1.5],['F4',0.5],
+      ['F4',0.5],['E4',0.5],['E4',2],
+      ['G3',1],['C4',0.75],['C4',0.25],['C4',1.5],['D4',0.5],
+      ['E4',0.75],['E4',0.25],['E4',1.5],['E4',0.5],
+      ['D4',0.5],['E4',0.5],['F4',1],['B3',1],['D4',1],['C4',2],
+      ['R',2]
+    ]
+  },
+  {
+    name:'We Wish You a Merry Christmas', beat:0.26, wave:'square',
+    notes:[
+      ['G4',0.5],['C5',0.5],['C5',0.5],['D5',1],['C5',0.5],['B4',0.5],['A4',1.5],['A4',1],
+      ['A4',0.5],['D5',0.5],['D5',0.5],['E5',1],['D5',0.5],['C5',0.5],['B4',1.5],['G4',1],
+      ['G4',0.5],['E5',0.5],['E5',0.5],['F5',1],['E5',0.5],['D5',0.5],['C5',1.5],['A4',1],
+      ['G4',0.5],['G4',0.5],['A4',0.5],['D5',1],['B4',0.5],['C5',2],
+      ['G4',0.5],['C5',0.5],['C5',0.5],['C5',1],['B4',1],
+      ['B4',0.5],['C5',0.5],['B4',0.5],['A4',0.5],['G4',1.5],
+      ['D5',0.5],['E5',0.5],['D5',0.5],['C5',0.5],['G4',1],
+      ['G4',0.5],['G4',0.5],['A4',0.5],['D5',0.5],['B4',0.5],['C5',2],
+      ['R',1]
+    ]
+  },
+  {
+    name:'Silent Night', beat:0.34, wave:'triangle',
+    notes:[
+      ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+      ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+      ['D5',2],['D5',1],['B4',3],
+      ['C5',2],['C5',1],['G4',3],
+      ['A4',2],['A4',1],['C5',1.5],['B4',0.5],['A4',1],
+      ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+      ['A4',2],['A4',1],['C5',1.5],['B4',0.5],['A4',1],
+      ['G4',1.5],['A4',0.5],['G4',1],['E4',3],
+      ['D5',2],['D5',1],['F5',1.5],['D5',0.5],['B4',1],
+      ['C5',3],['E5',3],
+      ['C5',1.5],['G4',0.5],['E4',1],['G4',1.5],['F4',0.5],['D4',1],
+      ['C4',3],['R',2]
+    ]
+  }
 ];
+var musicTrack = 0;
 function scheduleMusic(){
   if(!AC) return;
   var now = AC.currentTime;
   if(nextT < now) nextT = now + 0.05;
   var guard = 0;
-  while(nextT < now + 0.7 && guard < 32){
-    var note = MELODY[musicIdx % MELODY.length];
-    var dur = note[1]*BEAT;
+  while(nextT < now + 0.7 && guard < 48){
+    var track = MUSIC[musicTrack % MUSIC.length];
+    var note = track.notes[musicIdx];
+    var dur = note[1]*track.beat;
     if(note[0] !== 'R'){
       var f = freqOf(note[0]);
       var o = AC.createOscillator(), g = AC.createGain();
-      o.type = 'square';
+      o.type = track.wave;
       o.frequency.setValueAtTime(f, nextT);
       g.gain.setValueAtTime(0.0001, nextT);
-      g.gain.exponentialRampToValueAtTime(0.030, nextT+0.012);
+      g.gain.exponentialRampToValueAtTime(track.wave==='triangle' ? 0.040 : 0.030, nextT+0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, nextT+dur*0.95);
       o.connect(g); g.connect(master);
       o.start(nextT); o.stop(nextT+dur);
@@ -223,13 +288,14 @@ function scheduleMusic(){
     nextT += dur;
     musicIdx++;
     guard++;
+    if(musicIdx >= track.notes.length){ musicIdx = 0; musicTrack++; }
   }
 }
 
 /* ============================================================
    DATI DI GIOCO
    ------------------------------------------------------------
-   PER CAMBIARE I QUIZ: modifica solo l'array QUIZZES piu' sotto.
+   PER CAMBIARE I QUIZ: modifica solo l'array QUIZZES più sotto.
    Ogni voce ha 5 opzioni e l'indice (0-4) della risposta giusta.
    ============================================================ */
 
@@ -251,7 +317,7 @@ var LEVELS = [
     icicles:[], sparks:[], winds:[], springs:[],
     flakes:[[330,192],[470,150],[790,166],[940,150],[1265,158],[1430,150],[1730,176],[1880,140],[2200,164],[2380,130]],
     checkpointX:1290,
-    tip:'Il ghiaccio e\' scivoloso: usa inerzia e salti misurati.'
+    tip:'Il ghiaccio è scivoloso: usa inerzia e salti misurati.'
   },
   {
     zone:'CAVERNA DELLE CAMPANE', boss:'ORSO CAMPANARO', theme:1, length:2600,
@@ -329,7 +395,7 @@ var LEVELS = [
 /* Sostituisci domande/opzioni/indice corretto con i tuoi quiz. */
 var QUIZZES = [
   {
-    q:'Un pacco regalo scivola su una discesa ghiacciata senza attrito. Come varia la sua velocita\'?',
+    q:'Un pacco regalo scivola su una discesa ghiacciata senza attrito. Come varia la sua velocità?',
     options:[
       'Resta costante nel tempo',
       'Aumenta in modo costante nel tempo',
@@ -338,34 +404,34 @@ var QUIZZES = [
       'Aumenta e poi diminuisce'
     ],
     correct:1,
-    explain:'Senza attrito agisce solo la componente della forza peso lungo il piano: l\'accelerazione e\' costante, quindi la velocita\' cresce uniformemente.'
+    explain:'Senza attrito agisce solo la componente della forza peso lungo il piano: l\'accelerazione è costante, quindi la velocità cresce uniformemente.'
   },
   {
-    q:'Una renna salta. Nel punto piu\' alto della traiettoria, quale grandezza e\' nulla?',
+    q:'Una renna salta. Nel punto più alto della traiettoria, quale grandezza è nulla?',
     options:[
       'L\'accelerazione',
-      'La velocita\' verticale',
+      'La velocità verticale',
       'La forza peso',
       'L\'energia cinetica',
       'La massa'
     ],
     correct:1,
-    explain:'Nel punto piu\' alto il moto verticale si inverte: la velocita\' verticale e\' zero. L\'accelerazione di gravita resta invece sempre presente.'
+    explain:'Nel punto più alto il moto verticale si inverte: la velocità verticale è zero. L\'accelerazione di gravità resta invece sempre presente.'
   },
   {
-    q:'Un palloncino di elio sfugge dalla slitta e sale. Perche\'?',
+    q:'Un palloncino di elio sfugge dalla slitta e sale. Perché?',
     options:[
-      'Perche\' non ha alcun peso',
-      'Perche\' la spinta di Archimede supera il suo peso',
-      'Perche\' l\'elio ha massa negativa',
+      'Perché non ha alcun peso',
+      'Perché la spinta di Archimede supera il suo peso',
+      'Perché l\'elio ha massa negativa',
       'Per effetto dell\'attrito con l\'aria',
-      'Perche\' la gravita\' non agisce sui gas'
+      'Perché la gravità non agisce sui gas'
     ],
     correct:1,
-    explain:'Il palloncino sposta piu\' aria di quanto pesi: la spinta di Archimede verso l\'alto e\' maggiore del peso totale, quindi sale.'
+    explain:'Il palloncino sposta più aria di quanto pesi: la spinta di Archimede verso l\'alto è maggiore del peso totale, quindi sale.'
   },
   {
-    q:'La slitta accelera da 0 a 20 m/s in 4 secondi. Qual e\' la sua accelerazione media?',
+    q:'La slitta accelera da 0 a 20 m/s in 4 secondi. Qual è la sua accelerazione media?',
     options:[
       '2 m/s2',
       '4 m/s2',
@@ -627,7 +693,7 @@ function updatePlay(){
     for(i=0;i<6;i++) puff(p.x+p.w/2, p.y+p.h, rnd(-1.2,1.2), rnd(-0.6,0.2));
   }
 
-  /* gravita' con salto variabile */
+  /* gravità con salto variabile */
   var hold = down('Space','ArrowUp','KeyW');
   p.vy += 0.62 * (hold && p.vy<0 ? 0.72 : 1);
   if(p.vy > 12) p.vy = 12;
@@ -731,7 +797,7 @@ function updatePlay(){
   if(G.checkpointPulse>0) G.checkpointPulse--;
   if(G.toastT>0) G.toastT--;
 
-  /* tubi: premi giu' davanti al bocchettone */
+  /* tubi: premi giù davanti al bocchettone */
   if(lvl.pipes && lvl.pipes.length && p.onGround){
     for(i=0;i<lvl.pipes.length;i++){
       if(Math.abs((p.x+p.w/2)-lvl.pipes[i].x) < 32 && press('ArrowDown','KeyS')){
@@ -1373,20 +1439,28 @@ function drawPipes(lvl){
 
 function drawGate(lvl){
   var x = lvl.gateX - G.cam, y = GROUND_Y;
-  if(x > W+120 || x < -120) return;
+  if(x > W+180 || x < -180) return;
   var bob = Math.sin(G.time*0.06)*2;
+  var cx = x + 38;
+  var scale = 1.45;
+  var feet = [54, 50, 46, 65];
+  var cy = y - feet[G.levelIndex]*scale + bob;
+
+  /* alone luminosa del guardiano */
   ctx.globalAlpha = 0.20 + 0.08*Math.sin(G.time*0.08);
-  disc(x+35, y-32, 52, '#ffd76a');
+  disc(cx, y-62, 72, '#ffd76a');
   ctx.globalAlpha = 1;
-  r(x+5, y-58+bob, 60, 58, '#a8232b');
-  r(x+5, y-58+bob, 60, 7, '#d63b34');
-  r(x+30, y-58+bob, 10, 58, '#e9c46a');
-  r(x+5, y-36+bob, 60, 10, '#e9c46a');
-  r(x+25, y-66+bob, 6, 10, '#e9c46a');
-  r(x+39, y-66+bob, 6, 10, '#e9c46a');
-  disc(x+28, y-64+bob, 7, '#e9c46a');
-  disc(x+43, y-64+bob, 7, '#e9c46a');
-  text('BOSS', x+35, y-80+bob, 10, '#ffe9a8', 'center', true);
+
+  /* il guardiano vero e proprio, molto più grande del protagonista */
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+  ctx.translate(-cx, -cy);
+  drawBoss(G.levelIndex, cx, cy, G.time, null);
+  ctx.restore();
+
+  text(lvl.def.boss, cx, y-198, 10, '#ff9a8a', 'center', true);
+  text('BOSS', cx, y-184, 10, '#ffe9a8', 'center', true);
 }
 
 /* ============================================================
@@ -1685,7 +1759,7 @@ function drawQuiz(){
   r(18, 246, 170, 2, '#fff3d8');
   r(30, 238, 8, 10, '#f3e4c4');
   var taunt = ['Le mie corna fulminano chi sbaglia!',
-               'Le mie campane rimbombano piu\' forte della tua fisica!',
+               'Le mie campane rimbombano più forte della tua fisica!',
                'Le mie zanne scavano tunnel... e cancellano risposte!',
                'La mia slitta quantica non perdona i distratti!'];
   var tl = wrap(taunt[G.levelIndex], 150, 9);
@@ -1743,7 +1817,7 @@ function drawQuiz(){
     } else {
       text(G.hearts>0 ? '-1 CUORE' : 'ULTIMO CUORE PERSO', W/2, 176, 13, '#ff8a8a', 'center', true);
       text('Il Guardiano ti attacca!', W/2, 200, 10, '#f0e2c4', 'center');
-      text(G.hearts>0 ? 'Riprova: hai ancora ' + G.hearts + ' cuori.' : 'La slitta restera\' a terra...', W/2, 220, 10, '#f0e2c4', 'center');
+      text(G.hearts>0 ? 'Riprova: hai ancora ' + G.hearts + ' cuori.' : 'La slitta resterà a terra...', W/2, 220, 10, '#f0e2c4', 'center');
       text(G.hearts>0 ? 'INVIO per riprovare' : 'INVIO per continuare', W/2, 262, 9, '#c9b993', 'center');
     }
   }
@@ -1858,7 +1932,7 @@ function drawGameOver(){
 
   bigText('GAME OVER', W/2, 96, 38, '#ff5a5a', '#2a0808');
   text('Le formule del Natale restano ai Guardiani...', W/2, 154, 11, '#e6c9c9', 'center');
-  text('MA ' + G.name.toUpperCase() + ' PUO\' RIPROVARE', W/2, 184, 12, '#ffd76a', 'center', true);
+  text('MA ' + G.name.toUpperCase() + ' PUÒ RIPROVARE', W/2, 184, 12, '#ffd76a', 'center', true);
   heart(W/2-36, 208, 10, '#3a2a3a'); heart(W/2-18, 208, 10, '#3a2a3a'); heart(W/2, 208, 10, '#3a2a3a');
   if(Math.floor(G.time/24)%2===0) text('PREMI INVIO PER RIPROVARE IL LIVELLO', W/2, 244, 11, '#ffffff', 'center', true);
   text('ESC per tornare al titolo', W/2, 274, 9, '#9a8a90', 'center');
@@ -1869,7 +1943,7 @@ function drawWin(){
   G.cam = 0;
   drawBackground(0);
   var i;
-  /* cielo piu' caldo */
+  /* cielo più caldo */
   ctx.globalAlpha = 0.35;
   var gl = ctx.createRadialGradient(W/2, 130, 10, W/2, 130, 300);
   gl.addColorStop(0,'rgba(255,220,140,0.5)');
@@ -1962,6 +2036,10 @@ requestAnimationFrame(loop);
 window.__G = G;
 window.__LEVELS = LEVELS;
 window.__QUIZZES = QUIZZES;
+window.__MUSIC = MUSIC;
+window.__drawBoss = drawBoss;
+window.__drawGate = drawGate;
+window.__drawPlay = drawPlay;
 window.__startLevel = startLevel;
 window.__step = update;
 window.__render = render;
